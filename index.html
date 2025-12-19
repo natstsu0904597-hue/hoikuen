@@ -1,16 +1,570 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>保育園向けLark導入支援 | アンチグラビティ</title>
-    <meta name="description" content="事務作業に追われる毎日は、もう終わりにしませんか？「先生」がもっと「子どもたち」と向き合える未来へ。保育園のDXをオールインワンツール「Lark」で優しくサポート。">
-    <link rel="stylesheet" href="style.css">
+    <meta name="description"
+        content="事務作業に追われる毎日は、もう終わりにしませんか？「先生」がもっと「子どもたち」と向き合える未来へ。保育園のDXをオールインワンツール「Lark」で優しくサポート。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #FF9F68;
+            /* Soft Orange - Warmth */
+            --secondary-color: #88D498;
+            /* Fresh Green - Growth/Safe */
+            --accent-color: #FFD275;
+            /* Sunny Yellow - Cheerful */
+            --text-color: #4A4A4A;
+            /* Dark Gray - Readable */
+            --text-light: #777777;
+            --bg-color: #FFF8F0;
+            /* Off-white/Cream - Gentle on eyes */
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-color);
+            background-color: var(--white);
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-white {
+            color: var(--white);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+            box-shadow: 0 4px 10px rgba(255, 159, 104, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #FF8A47;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 159, 104, 0.6);
+        }
+
+        .btn-lg {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+        }
+
+        .btn-xl {
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .btn-subtext {
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        /* Header */
+        .header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            font-weight: 500;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+
+            .nav,
+            .sm-hidden {
+                display: none;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-color);
+            padding-top: 140px;
+            padding-bottom: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-tagline {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: #FFEEE4;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            color: var(--text-color);
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 35px;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: 30px;
+            box-shadow: 20px 20px 0 var(--secondary-color);
+        }
+
+        .hero-wave {
+            line-height: 0;
+            width: 100%;
+        }
+
+        .hero-wave svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                flex-direction: column-reverse;
+                padding-bottom: 0px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-image img {
+                box-shadow: 10px 10px 0 var(--secondary-color);
+            }
+
+            .hero {
+                padding-top: 100px;
+            }
+
+            .hero-wave {
+                display: block;
+                overflow: hidden;
+                margin-top: -50px;
+                z-index: 10;
+                position: relative;
+            }
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: var(--accent-color);
+            opacity: 0.4;
+            z-index: -1;
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            margin-bottom: 60px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Problem Section */
+        .problem {
+            background-color: #FFF8F0;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .problem-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            height: 70px;
+            width: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+
+        .error {
+            color: #FF6B6B;
+            background: #FFE5E5;
+        }
+
+        .warning {
+            color: #FF9F43;
+            background: #FFF0D9;
+        }
+
+        .alert {
+            color: #EE5253;
+            background: #FFDCDC;
+        }
+
+        .busy {
+            color: #54A0FF;
+            background: #DDF0FF;
+        }
+
+        .problem-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .problem-message {
+            text-align: center;
+            background: var(--white);
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin: 0 auto;
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .problem-message p {
+            font-size: 1.2rem;
+        }
+
+        /* Solution Section */
+        .solution {
+            background: var(--white);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .feature-item.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .step-num {
+            display: inline-block;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #F0F0F0;
+            line-height: 1;
+            margin-bottom: -30px;
+            margin-left: -10px;
+            position: relative;
+            z-index: -1;
+        }
+
+        .feature-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .feature-visual {
+            flex: 1;
+            height: 300px;
+            background: var(--light-gray);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #DBDBDB;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .chat-visual {
+            background: #E1F5FE;
+            color: #4FC3F7;
+        }
+
+        .flow-visual {
+            background: #E8F5E9;
+            color: #81C784;
+        }
+
+        .calendar-visual {
+            background: #FFF3E0;
+            color: #FFB74D;
+        }
+
+        .doc-visual {
+            background: #F3E5F5;
+            color: #BA68C8;
+        }
+
+        @media (max-width: 768px) {
+
+            .feature-item,
+            .feature-item.reverse {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .feature-visual {
+                width: 100%;
+                height: 200px;
+            }
+        }
+
+        /* Support Section */
+        .support {
+            background-color: #F9FAFB;
+        }
+
+        .support-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .support-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+
+        .support-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+        }
+
+        .support-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Future Section */
+        .future {
+            padding: 0;
+        }
+
+        .future-bg {
+            background: linear-gradient(135deg, var(--secondary-color), #6BCB77);
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .testimonial-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            padding: 50px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            margin-top: 40px;
+            color: var(--white);
+        }
+
+        .testimonial-list {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .testimonial-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .testimonial-list i {
+            color: var(--accent-color);
+        }
+
+        .closing-message {
+            text-align: center;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* CTA Section */
+        .cta {
+            background-color: #FFF;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .cta-note {
+            margin-top: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: #999;
+            padding: 30px 0;
+        }
+
+        .footer-logo {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
+
 <body>
     <header class="header">
         <div class="container header-container">
@@ -50,7 +604,9 @@
             </div>
             <div class="hero-wave">
                 <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z" fill="#FFF8F0"></path>
+                    <path
+                        d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"
+                        fill="#FFF8F0"></path>
                 </svg>
             </div>
         </section>
@@ -60,7 +616,7 @@
             <div class="container">
                 <h2 class="section-title text-center">毎日、こんなお悩み抱えていませんか？</h2>
                 <p class="section-subtitle text-center">子どもたちの成長を見守る、尊いお仕事。<br>でも、現実は事務作業に追われ、ジレンマを感じていませんか？</p>
-                
+
                 <div class="problem-grid">
                     <div class="problem-card">
                         <div class="card-icon error"><i class="fa-solid fa-triangle-exclamation"></i></div>
@@ -93,7 +649,8 @@
         <section id="solution" class="solution section">
             <div class="container">
                 <h2 class="section-title text-center">そのお悩み、<br>オールインワンツール「Lark」が解決します。</h2>
-                <p class="section-subtitle text-center">Lark（ラーク）は、仕事に必要な機能がひとつにまとまったアプリ。<br>保育の現場でも、驚くほどスムーズな連携が生まれます。</p>
+                <p class="section-subtitle text-center">Lark（ラーク）は、仕事に必要な機能がひとつにまとまったアプリ。<br>保育の現場でも、驚くほどスムーズな連携が生まれます。
+                </p>
 
                 <div class="feature-list">
                     <div class="feature-item">
@@ -144,7 +701,7 @@
         <section id="support" class="support section">
             <div class="container">
                 <h2 class="section-title text-center">「ITは苦手…」でも大丈夫。<br>導入から定着まで親身にサポートします。</h2>
-                
+
                 <div class="support-cards">
                     <div class="support-card">
                         <div class="support-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
@@ -192,7 +749,8 @@
             <div class="container text-center">
                 <h2 class="cta-title">まずは現場のお悩み、お聞かせください</h2>
                 <p class="cta-text">現状の課題ヒアリングから、貴園にぴったりの活用方法をご提案します。<br>無理な勧誘はいたしません。まずはお気軽にご相談ください。</p>
-                <a href="#" class="btn btn-primary btn-xl">無料相談・デモ依頼はこちらから<br><span class="btn-subtext">（最短1分で入力完了！）</span></a>
+                <a href="#" class="btn btn-primary btn-xl">無料相談・デモ依頼はこちらから<br><span
+                        class="btn-subtext">（最短1分で入力完了！）</span></a>
                 <p class="cta-note">※Larkは無料プランから始められます。</p>
             </div>
         </section>
@@ -205,4 +763,5 @@
         </div>
     </footer>
 </body>
+
 </html>
